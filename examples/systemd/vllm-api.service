@@ -1,0 +1,39 @@
+[Unit]
+Description=vLLM Inference API Server
+After=network.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+WorkingDirectory=/data/projects/vllm-api
+Environment="PATH=/home/%i/.local/bin:/home/%i/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="MODEL_PATH=/data/models/llama-2-7b-chat-hf"
+Environment="CUDA_VISIBLE_DEVICES=0"
+Environment="TENSOR_PARALLEL_SIZE=1"
+Environment="GPU_MEMORY_UTILIZATION=0.9"
+Environment="PYTHONUNBUFFERED=1"
+
+# Use uv to run the server
+ExecStart=/home/%i/.local/bin/uv run python /data/projects/vllm-api/fastapi_vllm_server.py
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=32768
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vllm-api
+
+[Install]
+WantedBy=multi-user.target
