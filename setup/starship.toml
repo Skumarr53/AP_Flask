@@ -1,0 +1,132 @@
+# Starship Prompt Configuration for AI Workstation
+# Install: cp starship.toml ~/.config/starship.toml
+
+# General settings
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$conda\
+$docker_context\
+$line_break\
+$character"""
+
+# Timeout for commands that take too long
+command_timeout = 1000
+
+# Right prompt (optional)
+right_format = """$cmd_duration$time"""
+
+# =============================================================================
+# Directory
+# =============================================================================
+[directory]
+truncation_length = 5
+truncate_to_repo = true
+style = "bold cyan"
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " 🔒"
+
+[directory.substitutions]
+"/data/projects" = "📁 projects"
+"/data/models" = "🤖 models"
+"/data/datasets" = "📊 datasets"
+
+# =============================================================================
+# Git
+# =============================================================================
+[git_branch]
+symbol = " "
+style = "bold purple"
+format = "[$symbol$branch(:$remote_branch)]($style) "
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = "bold red"
+conflicted = "🔥"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "📦"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# =============================================================================
+# Languages & Tools
+# =============================================================================
+[python]
+symbol = "🐍 "
+style = "yellow bold"
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+pyenv_version_name = true
+
+[conda]
+symbol = "🅒 "
+style = "green bold"
+format = "[$symbol$environment]($style) "
+ignore_base = true
+
+[docker_context]
+symbol = "🐋 "
+style = "blue bold"
+format = "[$symbol$context]($style) "
+only_with_files = true
+
+# =============================================================================
+# System
+# =============================================================================
+[username]
+style_user = "green bold"
+style_root = "red bold"
+format = "[$user]($style)@"
+disabled = false
+show_always = false
+
+[hostname]
+ssh_only = true
+style = "green bold"
+format = "[$hostname]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "yellow"
+format = "⏱ [$duration]($style) "
+show_notifications = false
+
+[time]
+disabled = false
+style = "dimmed white"
+format = "[$time]($style)"
+time_format = "%H:%M"
+
+# =============================================================================
+# Prompt Character
+# =============================================================================
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+# =============================================================================
+# Memory Usage (disabled by default - enable if wanted)
+# =============================================================================
+[memory_usage]
+disabled = true
+threshold = 75
+symbol = "🧠 "
+style = "bold dimmed white"
+format = "$symbol[${ram}( | ${swap})]($style) "
+
+# =============================================================================
+# Status
+# =============================================================================
+[status]
+disabled = false
+format = '[\[$status\]]($style) '
+style = "red"

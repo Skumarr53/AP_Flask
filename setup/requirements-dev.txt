@@ -1,0 +1,53 @@
+# Development Tools
+# For AI/ML development workflow
+
+# =============================================================================
+# Code Quality & Formatting
+# =============================================================================
+ruff>=0.8.1              # Fast linter + formatter (replaces black, isort, flake8)
+mypy>=1.13.0             # Static type checking
+pre-commit>=4.0.1        # Git hooks
+
+# =============================================================================
+# Testing
+# =============================================================================
+pytest>=8.3.4
+pytest-asyncio>=0.24.0
+pytest-cov>=6.0.0
+pytest-xdist>=3.6.1      # Parallel testing
+hypothesis>=6.120.0       # Property-based testing
+respx>=0.21.1            # Mock httpx
+faker>=33.1.0            # Fake data generation
+
+# =============================================================================
+# Debugging & Profiling
+# =============================================================================
+ipdb>=0.13.13            # Better debugger
+py-spy>=0.3.14           # Sampling profiler
+memray>=1.14.0           # Memory profiler
+scalene>=1.5.45          # CPU/GPU/memory profiler
+line_profiler>=4.2.0     # Line-by-line profiler
+
+# =============================================================================
+# Notebooks & Interactive
+# =============================================================================
+jupyterlab>=4.3.1
+ipywidgets>=8.1.5
+nbstripout>=0.8.0        # Clean notebooks for git
+jupyterlab-lsp>=5.1.0
+jupyter-lsp>=2.2.5
+
+# =============================================================================
+# Documentation
+# =============================================================================
+mkdocs>=1.6.1
+mkdocs-material>=9.5.44
+mkdocstrings[python]>=0.27.0
+
+# =============================================================================
+# Build & Packaging
+# =============================================================================
+build>=1.2.2
+twine>=5.1.1
+setuptools>=75.6.0
+wheel>=0.45.1

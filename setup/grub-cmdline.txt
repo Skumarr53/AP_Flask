@@ -1,0 +1,87 @@
+# GRUB Kernel Command Line Parameters for AI Workstation
+# 
+# Add these to GRUB_CMDLINE_LINUX_DEFAULT in /etc/default/grub
+# After editing, run: sudo grub-mkconfig -o /boot/grub/grub.cfg
+#
+# Current recommended line:
+
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 amdgpu.ppfeaturemask=0xffffffff amdgpu.gpu_recovery=1 transparent_hugepage=madvise mitigations=off nowatchdog"
+
+# =============================================================================
+# Parameter Explanation:
+# =============================================================================
+#
+# quiet loglevel=3
+#   - Reduce boot messages for faster boot
+#   - Remove for debugging boot issues
+#
+# amdgpu.ppfeaturemask=0xffffffff
+#   - Enable all AMD GPU power features
+#   - Allows full performance/power control via rocm-smi
+#   - Required for manual fan control and overclocking
+#
+# amdgpu.gpu_recovery=1
+#   - Enable GPU recovery on hang
+#   - Prevents hard system lockups on GPU crashes
+#   - Essential for ML workloads that may stress GPU
+#
+# transparent_hugepage=madvise
+#   - Enable huge pages only for applications that request them
+#   - Better than 'always' for mixed workloads
+#   - ML frameworks like PyTorch can benefit from this
+#
+# mitigations=off
+#   - Disable CPU security mitigations (Spectre, Meltdown, etc.)
+#   - SIGNIFICANT performance boost (10-30% for some workloads)
+#   - WARNING: Security tradeoff - only use on trusted single-user workstations
+#   - Remove this parameter if running untrusted code or multi-tenant
+#
+# nowatchdog
+#   - Disable watchdog timers
+#   - Reduces interrupt overhead
+#   - Minor performance improvement
+#
+# =============================================================================
+# Optional Parameters (uncomment if needed):
+# =============================================================================
+#
+# hugepagesz=1G hugepages=8
+#   - Pre-allocate 8GB of 1GB huge pages
+#   - Great for ML if your framework supports it
+#   - Reduces TLB misses for large model memory access
+#   - WARNING: This memory is reserved at boot
+#
+# iommu=pt
+#   - IOMMU passthrough mode
+#   - Better GPU passthrough performance if using VMs
+#   - Required for GPU virtualization
+#
+# pcie_aspm=off
+#   - Disable PCIe Active State Power Management
+#   - Can improve GPU latency
+#   - May increase power consumption
+#
+# processor.max_cstate=1
+#   - Limit CPU power states
+#   - Reduces latency at cost of power
+#   - Useful for latency-sensitive inference
+#
+# =============================================================================
+# Gaming-focused additions:
+# =============================================================================
+#
+# amdgpu.dcdebugmask=0x10
+#   - Enable Variable Refresh Rate debugging
+#   - Helpful for FreeSync issues
+#
+# =============================================================================
+# Full example for maximum performance (AI workstation, single user):
+# =============================================================================
+#
+# GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 amdgpu.ppfeaturemask=0xffffffff amdgpu.gpu_recovery=1 transparent_hugepage=madvise hugepagesz=1G hugepages=8 mitigations=off nowatchdog iommu=pt"
+#
+# =============================================================================
+# Full example for balanced (some security, good performance):
+# =============================================================================
+#
+# GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3 amdgpu.ppfeaturemask=0xffffffff amdgpu.gpu_recovery=1 transparent_hugepage=madvise nowatchdog"
